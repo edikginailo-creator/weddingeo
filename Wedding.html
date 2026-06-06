@@ -1,1 +1,373 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Едуард & Оксана — Весільне запрошення</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fdfcfb;
+            --text-dark: #2A2A2A;
+            --text-muted: #666666;
+            --accent-gold: #c5a880;
+            --card-bg: #ffffff;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+            animation: elegantZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes elegantZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: #ffffff;
+            padding: 24px;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.5rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            font-weight: 200;
+            letter-spacing: 2px;
+            margin-bottom: 35px;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .hero .date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            letter-spacing: 6px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 16px 38px;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn:hover {
+            background: #ffffff;
+            color: var(--text-dark);
+            border-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Content Wrapper */
+        .wrapper {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 90px 24px;
+        }
+
+        .section {
+            margin-bottom: 100px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.6rem;
+            font-weight: 300;
+            text-align: center;
+            letter-spacing: 3px;
+            margin-bottom: 50px;
+            color: var(--text-dark);
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 50px;
+            height: 1px;
+            background-color: var(--accent-gold);
+            margin: 15px auto 0;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 50px 40px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(197, 168, 128, 0.15);
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .card-item {
+            margin-bottom: 35px;
+        }
+
+        .card-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-item .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .card-item .value {
+            font-size: 1.2rem;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .card-item .value em {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        /* List styling */
+        .events-list {
+            list-style: none;
+            max-width: 550px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .events-list li {
+            font-size: 1.1rem;
+            font-weight: 300;
+            padding: 16px 0;
+            border-bottom: 1px dashed rgba(197, 168, 128, 0.25);
+            display: flex;
+            align-items: center;
+        }
+
+        .events-list li:last-child {
+            border-bottom: none;
+        }
+
+        .events-list li::before {
+            content: "✦";
+            color: var(--accent-gold);
+            margin-right: 20px;
+        }
+
+        /* Important block styling */
+        .important-box {
+            background: #ffffff;
+            border: 1px solid rgba(197, 168, 128, 0.15);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.03);
+            padding: 45px 40px;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .important-list {
+            list-style: none;
+            max-width: 450px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .important-list li {
+            font-size: 1.1rem;
+            font-weight: 300;
+            margin-bottom: 16px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .important-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #8fa88f;
+            font-weight: bold;
+        }
+
+        .important-list li.negative {
+            color: var(--text-muted);
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 16px;
+            margin-top: 20px;
+        }
+
+        .important-list li.negative::before {
+            content: "✕";
+            color: #d19494;
+        }
+
+        /* Footer Section */
+        .footer {
+            background-color: #f7f5f0;
+            padding: 110px 24px;
+            text-align: center;
+            border-top: 1px solid rgba(197, 168, 128, 0.1);
+        }
+
+        .footer p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.4rem;
+            font-style: italic;
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        .footer .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .hero .subtitle { font-size: 1rem; }
+            .hero .date { font-size: 1.8rem; }
+            .section-title { font-size: 2.1rem; }
+            .card { padding: 35px 20px; }
+            .footer p { font-size: 1.8rem; }
+            .footer .signature { font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="photo.jpeg" alt="Весільне фото">
+        </div>
+        <div class="hero-content">
+            <h1>Едуард & Оксана</h1>
+            <p class="subtitle">Ми одружуємося і будемо щасливі розділити цей день з вами.</p>
+            <div class="date">11.07.2026</div>
+            <a href="#details" class="btn">Деталі свята</a>
+        </div>
+    </section>
+
+    <div class="wrapper" id="details">
+
+        <section class="section">
+            <h2 class="section-title">Коли та де</h2>
+            <div class="card">
+                <div class="card-item">
+                    <div class="label">Локація</div>
+                    <div class="value"><strong>Słoneczna 43A</strong><br>42-248 Wola Mokrzeska</div>
+                </div>
+ 
+                <div class="card-item">
+                    <div class="label">Заїзд гостей</div>
+                    <div class="value"><em>10.07.2026</em> — з 15:00</div>
+                </div>
+
+                <div class="card-item">
+                    <div class="label">Святкування</div>
+                    <div class="value"><em>11.07.2026</em> — приблизно о 14:00–15:00</div>
+                </div>
+
+                <div class="card-item">
+                    <div class="label">Виїзд</div>
+                    <div class="value"><em>13.07.2026</em> — до 12:00</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">На вас чекає</h2>
+            <div class="card">
+                <ul class="events-list">
+                    <li>Незабутній вікенд у колі рідних і друзів</li>
+                    <li>Смачні страви</li>
+                    <li>Музика та танці</li>
+                    <li>Спільні фото та спогади</li>
+                    <li>Багато любові та щирих емоцій</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Важливо</h2>
+            <div class="important-box">
+                <ul class="important-list">
+                    <li>Гарний настрій</li>
+                    <li>Посмішку</li>
+                    <li>Бажання веселитися</li>
+                    <li class="negative">Поганий настрій залишити вдома</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        <p>Будемо щасливі провести цей особливий день разом з вами!</p>
+        <div class="signature">З любов’ю,<br>Едуард & Оксана</div>
+    </footer>
+
+</body>
+</html>
